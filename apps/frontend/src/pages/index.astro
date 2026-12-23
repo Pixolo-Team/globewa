@@ -1,58 +1,209 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import UserCard from '../components/UserCard.astro';
+import '../styles/landing.css';
 
-const API_URL = import.meta.env.PUBLIC_API_URL ?? 'http://localhost:3000';
+/* Brand + contact details are placeholders — swap them here when the identity is final. */
+const brand = 'Globewa';
+const contactEmail = 'hello@globewa.in';
+const waitlistEndpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
 
-interface User {
-  id: string;
-  name: string;
-  email: string;
-}
-
-let users: User[] = [];
-let error: string | null = null;
-
-try {
-  const res = await fetch(`${API_URL}/users`);
-  if (!res.ok) throw new Error(`API returned ${res.status}`);
-  users = await res.json();
-} catch (e) {
-  error = e instanceof Error ? e.message : 'Unknown error';
-}
+const title = `${brand} — Coming soon | Every business message. One platform.`;
+const description =
+  `${brand} is a bulk communications platform launching soon. Bulk SMS, voice, email and WhatsApp — sent from one portal, with direct operator connectivity and DLT built in.`;
+const mailto = `mailto:${contactEmail}`;
 ---
 
-<Layout title="Users — Astro + NestJS">
-  <p style="margin-top:0; color:#475569;">
-    Data is fetched from the NestJS API at <code>{API_URL}/users</code>
-  </p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B1220" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/assets/fonts/neometric-medium.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="/assets/fonts/neometric-regular.otf" as="font" type="font/otf" crossorigin />
+  </head>
 
-  {error ? (
-    <div class="error">
-      <strong>Could not load users.</strong>
-      <p>Make sure the backend is running on port 3000.</p>
-      <pre>{error}</pre>
-    </div>
-  ) : users.length === 0 ? (
-    <p>No users found.</p>
-  ) : (
-    <ul class="list">
-      {users.map((user) => (
-        <UserCard name={user.name} email={user.email} />
-      ))}
-    </ul>
-  )}
-</Layout>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-<style>
-  .list { list-style: none; padding: 0; margin: 0; }
-  .error {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #991b1b;
-    border-radius: 10px;
-    padding: 16px;
-  }
-  .error pre { background: #fee2e2; padding: 8px; border-radius: 6px; overflow: auto; font-size: 0.85rem; }
-  code { background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
-</style>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="brand-mark" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"></circle>
+          <path d="M7.4 7.4a6.5 6.5 0 000 9.2M16.6 16.6a6.5 6.5 0 000-9.2"></path>
+          <path d="M4.4 4.4a10.8 10.8 0 000 15.2M19.6 19.6a10.8 10.8 0 000-15.2"></path>
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 20 20">
+          <path d="M3.5 10h13M11 4.5l5.5 5.5L11 15.5"></path>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 20 20">
+          <path d="M3.5 10.5l4 4 9-9"></path>
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 20 20">
+          <rect x="2.5" y="5" width="15" height="10" rx="1.5"></rect>
+          <path d="M3 6l7 5 7-5"></path>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-head">
+      <div class="wrap head-in">
+        <a class="brand" href="#main" aria-label={`${brand} — back to top`}>
+          <span class="brand-tile" aria-hidden="true">
+            <svg class="mark" viewBox="0 0 24 24"><use href="#brand-mark"></use></svg>
+          </span>
+          <span class="brand-name">
+            {brand}
+            <small>Bulk communications</small>
+          </span>
+        </a>
+        <div class="head-right">
+          <a class="head-link" href={mailto}>Contact</a>
+          <a class="head-btn" href="#early-access" data-focus-email>
+            Get early access
+            <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <div class="hero">
+        <h1 id="hero-title">Coming <span>soon.</span></h1>
+
+        <p class="sub">
+          Bulk SMS, voice, email and WhatsApp — every business message, one platform.
+        </p>
+
+        <div class="waitlist" id="early-access">
+          <form id="waitlist-form" data-endpoint={waitlistEndpoint}>
+            <label class="sr-only" for="wl-email">Work email</label>
+            <div class="wl-field">
+              <div class="wl-input">
+                <svg class="ic" aria-hidden="true"><use href="#i-mail"></use></svg>
+                <input
+                  id="wl-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocapitalize="none"
+                  placeholder="you@company.com"
+                  spellcheck="false"
+                  required
+                  aria-describedby="wl-note wl-error"
+                />
+              </div>
+              <button class="wl-btn" type="submit">
+                <span class="wl-btn-label">Get early access</span>
+                <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+            <p class="wl-error" id="wl-error" role="alert" hidden>Please enter a valid email address.</p>
+          </form>
+
+          <div class="wl-success" id="wl-success" tabindex="-1" hidden>
+            <span class="wl-success-icon" aria-hidden="true">
+              <svg class="ic"><use href="#i-check"></use></svg>
+            </span>
+            <span class="wl-success-text">
+              <b>You're on the list.</b>
+              <small>We'll email you the moment early access opens.</small>
+            </span>
+          </div>
+
+          <p class="wl-note" id="wl-note">
+            One email at launch &mdash; no spam.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const form = document.getElementById('waitlist-form');
+      const emailInput = document.getElementById('wl-email');
+      const errorEl = document.getElementById('wl-error');
+      const successEl = document.getElementById('wl-success');
+      const btn = form.querySelector('button[type="submit"]');
+      const btnLabel = btn.querySelector('.wl-btn-label');
+      const endpoint = form.dataset.endpoint || '';
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      let busy = false;
+
+      form.noValidate = true;
+
+      function setError(message) {
+        errorEl.textContent = message;
+        errorEl.hidden = !message;
+        emailInput.setAttribute('aria-invalid', message ? 'true' : 'false');
+      }
+
+      emailInput.addEventListener('input', () => {
+        if (!errorEl.hidden) setError('');
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (busy) return;
+
+        const email = emailInput.value.trim().toLowerCase();
+        if (!emailPattern.test(email)) {
+          setError('Please enter a valid email address.');
+          emailInput.focus();
+          return;
+        }
+
+        setError('');
+        busy = true;
+        btn.disabled = true;
+        form.setAttribute('aria-busy', 'true');
+        btnLabel.textContent = 'Joining…';
+
+        try {
+          if (endpoint) {
+            const response = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email }),
+            });
+            if (!response.ok) throw new Error(`Request failed with ${response.status}`);
+          }
+
+          try {
+            localStorage.setItem('globewa:waitlist', JSON.stringify({ email, at: new Date().toISOString() }));
+          } catch {
+            /* storage can be blocked — the confirmation still stands */
+          }
+
+          form.hidden = true;
+          successEl.hidden = false;
+          successEl.focus({ preventScroll: true });
+        } catch {
+          setError('We could not add you just now. Please try again in a moment.');
+          btn.disabled = false;
+          btnLabel.textContent = 'Get early access';
+        } finally {
+          form.removeAttribute('aria-busy');
+          busy = false;
+        }
+      });
+
+      document.querySelectorAll('[data-focus-email]').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (form.hidden) return;
+          window.setTimeout(() => emailInput.focus({ preventScroll: true }), 550);
+        });
+      });
+    </script>
+  </body>
+</html>
