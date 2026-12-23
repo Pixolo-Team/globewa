@@ -4,12 +4,12 @@ import '../styles/landing.css';
 /* Brand + contact details are placeholders; swap them here when the identity is final. */
 const brand = 'Globewa';
 const contactEmail = 'hello@globewa.in';
-const waitlistEndpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
 
 const title = `${brand} | Coming soon`;
 const description =
   `${brand} is a bulk communications platform launching soon. Bulk SMS, voice, email and WhatsApp. Sent from one portal, with direct operator connectivity and DLT built in.`;
 const mailto = `mailto:${contactEmail}`;
+const mailtoAccess = `mailto:${contactEmail}?subject=${encodeURIComponent(`${brand} early access`)}`;
 ---
 
 <!doctype html>
@@ -46,13 +46,6 @@ const mailto = `mailto:${contactEmail}`;
         <symbol id="i-arrow" viewBox="0 0 20 20">
           <path d="M3.5 10h13M11 4.5l5.5 5.5L11 15.5"></path>
         </symbol>
-        <symbol id="i-check" viewBox="0 0 20 20">
-          <path d="M3.5 10.5l4 4 9-9"></path>
-        </symbol>
-        <symbol id="i-mail" viewBox="0 0 20 20">
-          <rect x="2.5" y="5" width="15" height="10" rx="1.5"></rect>
-          <path d="M3 6l7 5 7-5"></path>
-        </symbol>
       </defs>
     </svg>
 
@@ -69,7 +62,7 @@ const mailto = `mailto:${contactEmail}`;
         </a>
         <div class="head-right">
           <a class="head-link" href={mailto}>Contact</a>
-          <a class="head-btn" href="#early-access" data-focus-email>
+          <a class="head-btn" href={mailtoAccess}>
             Get early access
             <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg>
           </a>
@@ -81,125 +74,8 @@ const mailto = `mailto:${contactEmail}`;
       <div class="hero">
         <h1 id="hero-title">Coming <span>soon.</span></h1>
 
-        <p class="sub">Bulk SMS, voice, email and WhatsApp.</p>
-
-        <div class="waitlist" id="early-access">
-          <form id="waitlist-form" data-endpoint={waitlistEndpoint}>
-            <label class="sr-only" for="wl-email">Work email</label>
-            <div class="wl-field">
-              <div class="wl-input">
-                <svg class="ic" aria-hidden="true"><use href="#i-mail"></use></svg>
-                <input
-                  id="wl-email"
-                  name="email"
-                  type="email"
-                  inputmode="email"
-                  autocomplete="email"
-                  autocapitalize="none"
-                  placeholder="you@company.com"
-                  spellcheck="false"
-                  required
-                  aria-describedby="wl-note wl-error"
-                />
-              </div>
-              <button class="wl-btn" type="submit">
-                <span class="wl-btn-label">Get early access</span>
-                <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg>
-              </button>
-            </div>
-            <p class="wl-error" id="wl-error" role="alert" hidden>Please enter a valid email address.</p>
-          </form>
-
-          <div class="wl-success" id="wl-success" tabindex="-1" hidden>
-            <span class="wl-success-icon" aria-hidden="true">
-              <svg class="ic"><use href="#i-check"></use></svg>
-            </span>
-            <span class="wl-success-text">
-              <b>You're on the list.</b>
-              <small>We'll email you the moment early access opens.</small>
-            </span>
-          </div>
-
-          <p class="wl-note" id="wl-note">One email at launch. No spam.</p>
-        </div>
+        <p class="sub">Bulk SMS, voice, email and WhatsApp. Every business message, one platform.</p>
       </div>
     </main>
-
-    <script>
-      const form = document.getElementById('waitlist-form');
-      const emailInput = document.getElementById('wl-email');
-      const errorEl = document.getElementById('wl-error');
-      const successEl = document.getElementById('wl-success');
-      const btn = form.querySelector('button[type="submit"]');
-      const btnLabel = btn.querySelector('.wl-btn-label');
-      const endpoint = form.dataset.endpoint || '';
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      let busy = false;
-
-      form.noValidate = true;
-
-      function setError(message) {
-        errorEl.textContent = message;
-        errorEl.hidden = !message;
-        emailInput.setAttribute('aria-invalid', message ? 'true' : 'false');
-      }
-
-      emailInput.addEventListener('input', () => {
-        if (!errorEl.hidden) setError('');
-      });
-
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        if (busy) return;
-
-        const email = emailInput.value.trim().toLowerCase();
-        if (!emailPattern.test(email)) {
-          setError('Please enter a valid email address.');
-          emailInput.focus();
-          return;
-        }
-
-        setError('');
-        busy = true;
-        btn.disabled = true;
-        form.setAttribute('aria-busy', 'true');
-        btnLabel.textContent = 'Joining…';
-
-        try {
-          if (endpoint) {
-            const response = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email }),
-            });
-            if (!response.ok) throw new Error(`Request failed with ${response.status}`);
-          }
-
-          try {
-            localStorage.setItem('globewa:waitlist', JSON.stringify({ email, at: new Date().toISOString() }));
-          } catch {
-            /* storage can be blocked; the confirmation still stands */
-          }
-
-          form.hidden = true;
-          successEl.hidden = false;
-          successEl.focus({ preventScroll: true });
-        } catch {
-          setError('We could not add you just now. Please try again in a moment.');
-          btn.disabled = false;
-          btnLabel.textContent = 'Get early access';
-        } finally {
-          form.removeAttribute('aria-busy');
-          busy = false;
-        }
-      });
-
-      document.querySelectorAll('[data-focus-email]').forEach((link) => {
-        link.addEventListener('click', () => {
-          if (form.hidden) return;
-          window.setTimeout(() => emailInput.focus({ preventScroll: true }), 550);
-        });
-      });
-    </script>
   </body>
 </html>
