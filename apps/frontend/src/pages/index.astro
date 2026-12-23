@@ -1,14 +1,14 @@
 ---
 import '../styles/landing.css';
 
-/* Brand + contact details are placeholders — swap them here when the identity is final. */
+/* Brand + contact details are placeholders; swap them here when the identity is final. */
 const brand = 'Globewa';
 const contactEmail = 'hello@globewa.in';
 const waitlistEndpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
 
-const title = `${brand} — Coming soon | Every business message. One platform.`;
+const title = `${brand} | Coming soon`;
 const description =
-  `${brand} is a bulk communications platform launching soon. Bulk SMS, voice, email and WhatsApp — sent from one portal, with direct operator connectivity and DLT built in.`;
+  `${brand} is a bulk communications platform launching soon. Bulk SMS, voice, email and WhatsApp. Sent from one portal, with direct operator connectivity and DLT built in.`;
 const mailto = `mailto:${contactEmail}`;
 ---
 
@@ -58,7 +58,7 @@ const mailto = `mailto:${contactEmail}`;
 
     <header class="site-head">
       <div class="wrap head-in">
-        <a class="brand" href="#main" aria-label={`${brand} — back to top`}>
+        <a class="brand" href="#main" aria-label={`${brand}, back to top`}>
           <span class="brand-tile" aria-hidden="true">
             <svg class="mark" viewBox="0 0 24 24"><use href="#brand-mark"></use></svg>
           </span>
@@ -81,9 +81,7 @@ const mailto = `mailto:${contactEmail}`;
       <div class="hero">
         <h1 id="hero-title">Coming <span>soon.</span></h1>
 
-        <p class="sub">
-          Bulk SMS, voice, email and WhatsApp — every business message, one platform.
-        </p>
+        <p class="sub">Bulk SMS, voice, email and WhatsApp.</p>
 
         <div class="waitlist" id="early-access">
           <form id="waitlist-form" data-endpoint={waitlistEndpoint}>
@@ -122,9 +120,7 @@ const mailto = `mailto:${contactEmail}`;
             </span>
           </div>
 
-          <p class="wl-note" id="wl-note">
-            One email at launch &mdash; no spam.
-          </p>
+          <p class="wl-note" id="wl-note">One email at launch. No spam.</p>
         </div>
       </div>
     </main>
@@ -182,7 +178,7 @@ const mailto = `mailto:${contactEmail}`;
           try {
             localStorage.setItem('globewa:waitlist', JSON.stringify({ email, at: new Date().toISOString() }));
           } catch {
-            /* storage can be blocked — the confirmation still stands */
+            /* storage can be blocked; the confirmation still stands */
           }
 
           form.hidden = true;
